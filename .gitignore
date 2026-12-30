@@ -1,0 +1,8 @@
+
+_backup-*/
+.env
+.env.local
+.DS_Store
+node_modules/
+vendor/
+.next/
