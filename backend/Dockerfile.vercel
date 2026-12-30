@@ -1,0 +1,10 @@
+FROM dunglas/frankenphp:1-php8.5
+RUN install-php-extensions pdo_mysql zip && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+WORKDIR /app
+COPY . .
+RUN mkdir -p storage/framework/views storage/framework/cache storage/framework/sessions storage/logs bootstrap/cache \
+    && composer install --no-dev --no-interaction --optimize-autoloader
+ENV LOG_CHANNEL=stderr SESSION_DRIVER=database CACHE_STORE=database VIEW_COMPILED_PATH=/tmp
+ENV PORT=80
+CMD ["frankenphp", "run", "--config", "/app/Caddyfile"]
